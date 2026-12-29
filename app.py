@@ -126,12 +126,12 @@ def main():
         if len(password)<12: 
             raise SystemExit('Password must be at least 12 characters.')
     store=Store(args.db)
-    server=ThreadingHTTPServer(('0.0.0.0' if args.lan else '127.0.0.1',args.port),handler_for(store,password))
-    print(f'WholesaleStock Pro | http://127.0.0.1:{args.port}\nDatabase: {args.db}\nKeep this window open. Ctrl+C to stop.')
+    server=ThreadingHTTPServer(('0.0.0.0' if args.lan else '127.0.0.2',args.port),handler_for(store,password))
+    print(f'WholesaleStock Pro | http://127.0.0.2:{args.port}\nDatabase: {args.db}\nKeep this window open. Ctrl+C to stop.')
     if args.lan:
         print('Username: staff. Use the password chosen above. Run ipconfig for this PC’s IPv4 address, then open http://<IPv4>:'+str(args.port)+' on other computers.')
     if not args.no_browser: 
-        threading.Timer(0.8,lambda:webbrowser.open(f'http://127.0.0.1:{args.port}')).start()
+        threading.Timer(0.8,lambda:webbrowser.open(f'http://127.0.0.2:{args.port}')).start()
     try: 
         server.serve_forever()
     except KeyboardInterrupt:
